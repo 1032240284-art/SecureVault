@@ -1,0 +1,502 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SecureVault{% endblock %}
+
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+
+<section class="welcome-section">
+
+    <div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            YOUR PERSONAL SECURITY CENTER
+        </div>
+
+        <h1>
+            Secure your files.<br>
+            <span>Protect what matters.</span>
+        </h1>
+
+        <p>
+            Encrypt sensitive documents with military-grade
+            AES-256-GCM protection and keep your information private.
+        </p>
+
+    </div>
+
+    <div class="welcome-decoration">
+
+        <div class="decoration-ring ring-one"></div>
+        <div class="decoration-ring ring-two"></div>
+
+        <div class="decoration-shield">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <span>Encryption Standard</span>
+
+            <div class="stat-icon green">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
+        </div>
+
+        <h3>AES-256</h3>
+
+        <div class="stat-description">
+            <span class="live-dot"></span>
+            Authenticated encryption
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <span>Total Operations</span>
+
+            <div class="stat-icon blue">
+                <i class="bi bi-arrow-left-right"></i>
+            </div>
+
+        </div>
+
+        <h3 id="totalOperations">0</h3>
+
+        <div class="stat-description">
+            Recorded security operations
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <span>Successful Operations</span>
+
+            <div class="stat-icon green">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+        </div>
+
+        <h3 id="successfulOperations">0</h3>
+
+        <div class="stat-description">
+            Completed successfully
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <span>Security Status</span>
+
+            <div class="stat-icon purple">
+                <i class="bi bi-activity"></i>
+            </div>
+
+        </div>
+
+        <h3 class="secure-text">Protected</h3>
+
+        <div class="stat-description">
+            AES-GCM authentication enabled
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECURITY WORKSPACE -->
+
+<section class="workspace-section" id="security-workspace">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-kicker">FILE OPERATIONS</span>
+            <h2>Security workspace</h2>
+            <p>Choose an operation to protect or restore your files.</p>
+        </div>
+
+        <div class="encryption-badge">
+            <i class="bi bi-shield-check"></i>
+            AES-256-GCM
+        </div>
+
+    </div>
+
+
+    <div class="workspace-card">
+
+        <!-- OPERATION TABS -->
+
+        <div class="operation-tabs">
+
+            <button class="operation-tab active"
+                    id="encryptTab"
+                    data-mode="encrypt">
+
+                <i class="bi bi-lock-fill"></i>
+
+                <span>
+                    <strong>Encrypt file</strong>
+                    <small>Secure your documents</small>
+                </span>
+
+            </button>
+
+
+            <button class="operation-tab"
+                    id="decryptTab"
+                    data-mode="decrypt">
+
+                <i class="bi bi-unlock-fill"></i>
+
+                <span>
+                    <strong>Decrypt file</strong>
+                    <small>Restore protected documents</small>
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- OPERATION FORM -->
+
+        <div class="workspace-body">
+
+            <form id="securityForm">
+
+                <input type="hidden"
+                       id="operationMode"
+                       value="encrypt">
+
+
+                <!-- FILE UPLOAD -->
+
+                <div class="form-section">
+
+                    <label class="form-label-custom">
+                        <span>01</span>
+                        SELECT YOUR FILE
+                    </label>
+
+                    <div class="upload-zone"
+                         id="uploadZone">
+
+                        <input type="file"
+                               id="fileInput"
+                               hidden
+                               required>
+
+                        <div class="upload-content"
+                             id="uploadContent">
+
+                            <div class="upload-icon">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <h4>Drop your file here</h4>
+
+                            <p>
+                                or
+                                <span>browse from your computer</span>
+                            </p>
+
+                            <small>
+                                Maximum file size: 50 MB
+                            </small>
+
+                        </div>
+
+
+                        <div class="selected-file d-none"
+                             id="selectedFile">
+
+                            <div class="selected-file-icon">
+                                <i class="bi bi-file-earmark-lock"></i>
+                            </div>
+
+                            <div class="selected-file-details">
+
+                                <strong id="fileName">
+                                    filename.txt
+                                </strong>
+
+                                <span id="fileSize">
+                                    0 KB
+                                </span>
+
+                            </div>
+
+                            <button type="button"
+                                    class="remove-file"
+                                    id="removeFile"
+                                    aria-label="Remove file">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-section">
+
+                    <label for="passwordInput"
+                           class="form-label-custom">
+
+                        <span>02</span>
+                        SECURITY PASSWORD
+
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <i class="bi bi-key password-icon"></i>
+
+                        <input type="password"
+                               id="passwordInput"
+                               class="password-input"
+                               placeholder="Enter your secure password"
+                               minlength="1"
+                               maxlength="1024"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="password-note">
+                        <i class="bi bi-info-circle"></i>
+
+                        Your password is never stored in the database.
+                        Remember it: it is required for decryption.
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY INFORMATION -->
+
+                <div class="security-info">
+
+                    <div>
+                        <i class="bi bi-shield-lock-fill"></i>
+
+                        <span>
+                            <strong>Secure encryption</strong>
+                            <small>AES-256-GCM</small>
+                        </span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-fingerprint"></i>
+
+                        <span>
+                            <strong>Key derivation</strong>
+                            <small>PBKDF2-SHA256</small>
+                        </span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-patch-check-fill"></i>
+
+                        <span>
+                            <strong>File integrity</strong>
+                            <small>Authentication enabled</small>
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                        class="process-button"
+                        id="processButton">
+
+                    <i class="bi bi-lock-fill"
+                       id="processIcon"></i>
+
+                    <span id="processText">
+                        Encrypt my file
+                    </span>
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+
+                <!-- PROGRESS -->
+
+                <div class="processing-area d-none"
+                     id="processingArea">
+
+                    <div class="processing-heading">
+
+                        <span id="processingText">
+                            Processing your file...
+                        </span>
+
+                        <span id="processingPercent">
+                            Working
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar-custom"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div class="result-box d-none"
+                     id="resultBox">
+
+                    <div class="result-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                    <div class="result-content">
+
+                        <strong id="resultTitle">
+                            Operation completed
+                        </strong>
+
+                        <p id="resultMessage"></p>
+
+                        <a href="#"
+                           class="download-button"
+                           id="downloadButton">
+
+                            <i class="bi bi-download"></i>
+                            Download processed file
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ERROR -->
+
+                <div class="error-box d-none"
+                     id="errorBox">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    <span id="errorMessage"></span>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RECENT ACTIVITY -->
+
+<section class="recent-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-kicker">ACTIVITY MONITOR</span>
+            <h2>Recent activity</h2>
+            <p>Your latest file security operations.</p>
+        </div>
+
+        <a href="/history" class="view-all-link">
+            View all activity
+            <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="activity-table-wrapper">
+
+        <table class="activity-table">
+
+            <thead>
+
+                <tr>
+                    <th>FILE</th>
+                    <th>OPERATION</th>
+                    <th>DATE</th>
+                    <th>STATUS</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="recentActivity">
+
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        Loading activity...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

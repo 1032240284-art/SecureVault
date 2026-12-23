@@ -1,0 +1,122 @@
+
+{% extends "base.html" %}
+
+{% block title %}Activity History | SecureVault{% endblock %}
+
+{% block breadcrumb %}Activity History{% endblock %}
+
+{% block content %}
+
+<section class="history-header">
+
+    <div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            SECURITY ACTIVITY MONITOR
+        </div>
+
+        <h1>Activity <span>history.</span></h1>
+
+        <p>
+            Track your file encryption and decryption operations.
+        </p>
+
+    </div>
+
+    <div class="history-header-icon">
+        <i class="bi bi-clock-history"></i>
+    </div>
+
+</section>
+
+
+<section class="history-summary">
+
+    <div class="history-summary-card">
+
+        <span>TOTAL OPERATIONS</span>
+
+        <h2 id="historyTotal">0</h2>
+
+    </div>
+
+
+    <div class="history-summary-card">
+
+        <span>SUCCESSFUL</span>
+
+        <h2 id="historySuccess">0</h2>
+
+    </div>
+
+
+    <div class="history-summary-card">
+
+        <span>FAILED</span>
+
+        <h2 id="historyFailed">0</h2>
+
+    </div>
+
+</section>
+
+
+<section class="history-panel">
+
+    <div class="history-panel-header">
+
+        <div>
+            <h3>Operation records</h3>
+            <p>Latest security activity stored locally.</p>
+        </div>
+
+        <button class="refresh-button"
+                id="refreshHistory">
+
+            <i class="bi bi-arrow-clockwise"></i>
+            Refresh
+
+        </button>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="activity-table">
+
+            <thead>
+
+                <tr>
+                    <th>FILE NAME</th>
+                    <th>OPERATION</th>
+                    <th>FILE SIZE</th>
+                    <th>DATE & TIME</th>
+                    <th>STATUS</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="historyTableBody">
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        Loading records...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="history-footer">
+        <span id="historyCount">Showing 0 records</span>
+        <span>SecureVault Activity Log</span>
+    </div>
+
+</section>
+
+{% endblock %}
